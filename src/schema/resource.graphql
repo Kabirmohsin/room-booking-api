@@ -1,0 +1,12 @@
+type Resource {
+  id: ID!
+  name: String!
+  capacity: Int!
+  createdAt: String!
+  bookings: [Booking!]!
+}
+
+input CreateResourceInput {
+  name: String!
+  capacity: Int!
+}

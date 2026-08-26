@@ -1,0 +1,23 @@
+type Query {
+  resources: [Resource!]!
+  resource(id: ID!): Resource
+  bookings(
+    resourceId: ID
+    status: BookingStatus
+    first: Int = 20
+    after: String
+  ): BookingConnection!
+  isResourceAvailable(
+    resourceId: ID!
+    startTime: String!
+    endTime: String!
+  ): Boolean!
+}
+
+type Mutation {
+  createResource(input: CreateResourceInput!): Resource!
+  createBooking(input: CreateBookingInput!): Booking!
+  rescheduleBooking(input: RescheduleBookingInput!): Booking!
+  cancelBooking(bookingId: ID!): Booking!
+  deleteBooking(bookingId: ID!): Boolean!
+}

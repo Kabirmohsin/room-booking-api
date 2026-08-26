@@ -1,0 +1,42 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum BookingStatus {
+  CONFIRMED
+  CANCELLED
+}
+
+model Resource {
+  id        String    @id @default(uuid())
+  name      String
+  capacity  Int
+  createdAt DateTime  @default(now())
+  bookings  Booking[]
+
+  @@map("resources")
+}
+
+model Booking {
+  id         String        @id @default(uuid())
+  resourceId String
+  resource   Resource      @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+  title      String
+  // Booking period is treated as a half-open interval [startTime, endTime).
+  // That means a booking ending at 11:00 and one starting at 11:00 do NOT overlap.
+  startTime  DateTime
+  endTime    DateTime
+  status     BookingStatus @default(CONFIRMED)
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  // Speeds up: "find conflicting bookings for resource X" and cursor pagination by startTime.
+  @@index([resourceId, startTime])
+  @@index([resourceId, status, startTime])
+  @@map("bookings")
+}

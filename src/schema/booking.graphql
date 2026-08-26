@@ -1,0 +1,45 @@
+enum BookingStatus {
+  CONFIRMED
+  CANCELLED
+}
+
+type Booking {
+  id: ID!
+  resourceId: ID!
+  resource: Resource!
+  title: String!
+  # ISO-8601 timestamps. The interval is half-open: [startTime, endTime).
+  startTime: String!
+  endTime: String!
+  status: BookingStatus!
+  createdAt: String!
+  updatedAt: String!
+}
+
+input CreateBookingInput {
+  resourceId: ID!
+  title: String!
+  startTime: String!
+  endTime: String!
+}
+
+input RescheduleBookingInput {
+  bookingId: ID!
+  startTime: String!
+  endTime: String!
+}
+
+type BookingEdge {
+  cursor: String!
+  node: Booking!
+}
+
+type PageInfo {
+  hasNextPage: Boolean!
+  endCursor: String
+}
+
+type BookingConnection {
+  edges: [BookingEdge!]!
+  pageInfo: PageInfo!
+}
